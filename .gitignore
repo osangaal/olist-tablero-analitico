@@ -28,5 +28,3 @@ _check_*.py
 iniciar_tablero.bat
 iniciar_app.bat
 
-# App del pipeline (usa DuckDB, no va a Vercel)
-app/
