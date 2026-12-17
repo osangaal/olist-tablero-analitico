@@ -1,0 +1,29 @@
+# Entorno y secretos
+.env
+.venv/
+.venv
+
+# Archivos de datos
+olist.duckdb
+Insumos/
+Resultados/
+
+# Python
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info
+.python-version
+
+# OpenCode
+.opencode/
+
+# Scripts auxiliares temporales (prefijo _)
+_check_*.py
+
+# Archivos del sistema
+*.bat
+iniciar_tablero.bat
+iniciar_app.bat

@@ -1,0 +1,383 @@
+/* ============================================================
+   Tablero Analítico Olist - Estilos
+   ============================================================ */
+
+:root {
+  --fondo: #F6F7F9;
+  --marino: #22304C;
+  --terracota: #B4552F;
+  --verde: #2E7D5B;
+  --gris: #5C6B85;
+  --blanco: #FFFFFF;
+  --borde: #D9DEE5;
+  --radio: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: Segoe UI, system-ui, -apple-system, sans-serif;
+  background-color: var(--fondo);
+  color: var(--marino);
+  line-height: 1.5;
+}
+
+/* ----- Encabezado ----- */
+.encabezado {
+  background-color: var(--marino);
+  color: var(--blanco);
+  padding: 24px 32px;
+}
+
+.encabezado-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titulos h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.subtitulo {
+  font-size: 14px;
+  color: #B9C2CE;
+  margin: 0;
+}
+
+.fuente {
+  font-size: 13px;
+  color: #B9C2CE;
+}
+
+/* ----- Alerta / Cargando ----- */
+.alerta {
+  background-color: #F8E3E3;
+  color: #8B2E2E;
+  border: 1px solid #E3B9B9;
+  padding: 12px 20px;
+  margin: 16px auto;
+  max-width: 1200px;
+  border-radius: var(--radio);
+}
+
+.cargando {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--gris);
+  font-size: 16px;
+}
+
+/* ----- Contenido principal ----- */
+.contenido {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* ----- Filtros ----- */
+.filtros {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  background: var(--blanco);
+  padding: 16px 20px;
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filtro label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+.filtro select {
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--marino);
+  min-width: 160px;
+}
+
+.filtro.limpiar {
+  align-items: flex-end;
+}
+
+.filtro.limpiar button {
+  background: transparent;
+  border: 1px solid var(--borde);
+  color: var(--marino);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filtro.limpiar button:hover {
+  background: #F0F2F5;
+}
+
+/* ----- Indicadores (KPIs) ----- */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tarjeta.indicador {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px;
+  text-align: center;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.valor {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--marino);
+}
+
+.etiqueta {
+  font-size: 12px;
+  color: var(--gris);
+  margin-top: 4px;
+}
+
+/* ----- Grid de tarjetas de preguntas ----- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;            /* evita desbordes en flex hijos */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.tarjeta.ancho-completo {
+  grid-column: 1 / -1;
+}
+
+.tarjeta-titulo {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--marino);
+  margin-bottom: 4px;
+}
+
+/* ----- Contenedor de gráficos ----- */
+.grafico-contenedor {
+  position: relative;
+  height: 260px;
+  width: 100%;
+  /* Máximo ancho útil para evitar que Chart.js se desborde */
+  max-width: 100%;
+}
+
+/* ----- Cifras lado a lado (P6) ----- */
+.cifras-lado {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.cifra {
+  text-align: center;
+}
+
+.cifra .valor {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ----- Tabla de vendedores ----- */
+.tabla-contenedor {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--gris);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--borde);
+}
+
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #EEF1F5;
+}
+
+tbody tr:hover {
+  background: #F4F6F9;
+}
+
+/* ----- Texto de lectura debajo de cada gráfico ----- */
+.lectura {
+  font-size: 13px;
+  color: var(--gris);
+  margin-top: 4px;
+  overflow-wrap: break-word;
+}
+
+/* ----- Pie de página ----- */
+.pie {
+  background: var(--blanco);
+  border-top: 1px solid var(--borde);
+  padding: 16px 32px;
+  margin-top: 32px;
+}
+
+.pie-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--gris);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ============================================================
+   RESPONSIVE · Tablets (≤ 900 px)
+   ============================================================ */
+@media (max-width: 900px) {
+  .indicadores {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+  .tarjeta.ancho-completo {
+    grid-column: 1;
+  }
+  .encabezado-contenido {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE · Celulares (≤ 600 px)
+   ============================================================ */
+@media (max-width: 600px) {
+  .encabezado {
+    padding: 16px;
+  }
+
+  .titulos h1 {
+    font-size: 18px;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtro select {
+    min-width: auto;
+    width: 100%;
+    font-size: 16px;                /* evita zoom en iOS */
+  }
+
+  .filtro.limpiar {
+    align-items: flex-start;
+  }
+
+  .filtro.limpiar button {
+    width: 100%;
+  }
+
+  .contenido {
+    padding: 0 8px;
+    margin: 12px auto;
+  }
+
+  .tarjetas {
+    gap: 12px;
+  }
+
+  .tarjeta {
+    padding: 12px;
+  }
+
+  .tarjeta-titulo {
+    font-size: 14px;
+  }
+
+  .grafico-contenedor {
+    height: 200px;                  /* más bajo en pantalla chica */
+  }
+
+  .cifras-lado {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .valor {
+    font-size: 22px;               /* más pequeño en celular */
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 6px 8px;
+  }
+
+  .pie {
+    padding: 12px 16px;
+  }
+
+  .pie-contenido {
+    flex-direction: column;
+    text-align: center;
+  }
+}
